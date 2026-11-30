@@ -1,0 +1,323 @@
+/* ==========================================================
+   CIEÑOL · Estilos
+   ========================================================== */
+
+/* ---------- Variables ---------- */
+:root {
+  --bg:   #000;
+  --line: #232327;
+  --tx:   #f4f2ee;
+  --mu:   #9a9aa3;
+  --ac:   #5cb8ff;   /* color de acento: cámbialo aquí */
+
+  --disp: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  color-scheme: dark;
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font: 400 16px/1.5 var(--body);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 4vw;
+  background: linear-gradient(#000 40%, rgba(0, 0, 0, 0));
+}
+
+.sp { flex: 1; }
+
+/* Logo */
+.logo {
+  position: relative;
+  font: 800 28px/1 var(--disp);
+  letter-spacing: -.04em;
+}
+.logo i {
+  position: relative;
+  font-style: normal;
+}
+.logo i::after {            /* tilde de la ñ */
+  content: "";
+  position: absolute;
+  left: .12em;
+  top: -.02em;
+  width: .42em;
+  height: .09em;
+  background: var(--ac);
+  border-radius: 9px;
+  transform: rotate(-14deg);
+}
+
+/* Navegación */
+nav {
+  display: flex;
+  gap: 20px;
+  font-size: 15px;
+  color: var(--mu);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav a {
+  padding: 6px 2px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+}
+nav a:hover {
+  color: var(--tx);
+  border-color: var(--ac);
+}
+
+/* Avatar */
+.av {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--ac), #1b3a5c);
+  color: #000;
+  font: 700 14px var(--disp);
+}
+
+/* ---------- Portada (hero) ---------- */
+.hero {
+  position: relative;
+  min-height: min(78vh, 640px);
+  margin-top: -64px;
+  padding: 0 4vw 7vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 60% at 72% 38%, rgba(92, 184, 255, .32), transparent 70%),
+    radial-gradient(circle at 72% 40%, #cfeaff 0, #cfeaff 2.2%, transparent 2.6%),
+    linear-gradient(180deg, #02060c 0, #06182b 62%, #0a2a44 63%, #02060c 100%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #000 8%, rgba(0, 0, 0, .2) 60%),
+    linear-gradient(0deg, #000 0, transparent 35%);
+}
+.hero > div {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+.hero h1 {
+  margin-bottom: 16px;
+  font: 800 clamp(44px, 9vw, 96px)/.9 var(--disp);
+  letter-spacing: -.045em;
+}
+.hero p {
+  max-width: 46ch;
+  margin-bottom: 22px;
+  color: #d3d3d8;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--mu);
+}
+.badge b {
+  padding: 1px 7px;
+  background: var(--ac);
+  color: #000;
+  border-radius: 4px;
+  font: 700 12px var(--disp);
+}
+
+/* ---------- Botones ---------- */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform .15s, background .15s;
+}
+.btn:active { transform: scale(.97); }
+
+.pri { background: var(--tx); color: #000; }
+.pri:hover { background: #fff; }
+
+.sec {
+  background: rgba(255, 255, 255, .14);
+  backdrop-filter: blur(8px);
+}
+.sec:hover { background: rgba(255, 255, 255, .22); }
+
+/* ---------- Filas ---------- */
+main { padding-bottom: 40px; }
+
+.row { padding: 26px 0 0; }
+.row h2 {
+  padding: 0 4vw 12px;
+  font: 700 20px var(--disp);
+  letter-spacing: -.02em;
+}
+
+.rail {
+  display: flex;
+  gap: 10px;
+  padding: 4px 4vw 14px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+}
+
+/* ---------- Pósters ---------- */
+.card {
+  --h: 200;                      /* tono del póster, se cambia en el HTML */
+  position: relative;
+  flex: none;
+  width: clamp(128px, 15vw, 190px);
+  aspect-ratio: 2 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  scroll-snap-align: start;
+  isolation: isolate;
+  cursor: pointer;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(255, 255, 255, .28), transparent 45%),
+    linear-gradient(160deg, hsl(var(--h) 62% 34%), hsl(calc(var(--h) + 40) 55% 8%) 75%);
+  transition: transform .2s, box-shadow .2s;
+}
+.card:hover,
+.card:focus-visible {
+  transform: scale(1.06);
+  z-index: 3;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .25);
+}
+
+.card .c {                       /* inicial de marca */
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  font: 800 15px var(--disp);
+  opacity: .85;
+}
+.card b {                        /* título */
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 34px;
+  font: 800 clamp(17px, 1.9vw, 22px)/.95 var(--disp);
+  letter-spacing: -.03em;
+}
+.card small {                    /* año y género */
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .75);
+}
+.card p {                        /* sinopsis (aparece al pasar el ratón) */
+  position: absolute;
+  inset: 0;
+  padding: 16px 12px;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, .88);
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e4e4e8;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.card:hover p,
+.card:focus p,
+.card:focus-within p { opacity: 1; }
+
+/* Si añades un póster real: <img src="img/foto.jpg" alt=""> dentro de la tarjeta */
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* ---------- Pie ---------- */
+footer {
+  margin-top: 30px;
+  padding: 36px 4vw;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--mu);
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 640px) {
+  header { gap: 14px; }
+  .hero { min-height: 70vh; }
+}
+
+/* ---------- Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* ---------- Imagen de fondo de la portada ---------- */
+.hero img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* ---------- Sombra para que se lea el título sobre la foto ---------- */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent 55%);
+}
